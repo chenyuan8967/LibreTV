@@ -19,7 +19,7 @@
 		]
 	},
 	"migrations": [
-		{ "tag": "v1", "new_classes": ["DOQueueHandler", "DOShardedTagCache", "BucketCachePurge"] }
+		{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler", "DOShardedTagCache", "BucketCachePurge"] }
 	],
 	"assets": {
 		"directory": ".open-next/assets",
