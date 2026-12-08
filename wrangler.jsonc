@@ -4,7 +4,8 @@
 	"name": "libretv-next",
 	"compatibility_date": "2026-12-03",
 	"compatibility_flags": [
-		"nodejs_compat"
+		"nodejs_compat",
+	"global_fetch_strictly_public"
 ],
 	"observability": {
 "logs": {
