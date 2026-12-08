@@ -7,7 +7,23 @@
 		"nodejs_compat",
 		"global_fetch_strictly_public"
 	],
-	"vars": {
+	"observability": {
+"logs": {
+"enabled": true,
+"head_sampling_rate": 1,
+"invocation_logs": true,
+"persist": true
+},
+"traces": {
+"enabled": false,
+"head_sampling_rate": 1,
+"persist": true
+},
+"issue_detection": {
+"enabled": true
+}
+},
+"vars": {
 		"DEFAULT_SOURCES": "[{\"name\":\"量子\",\"url\":\"https://cj.lziapi.com/api.php/provide/vod/\"}]",
 		"DEFAULT_LIVE_SOURCES": "[{\"name\":\"中国电视直播\",\"url\":\"https://iptv-org.github.io/iptv/countries/cn.m3u\"}]"
 	},
