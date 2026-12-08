@@ -330,6 +330,10 @@ const GLOBAL_FETCH_WRAPPED = Symbol.for('libretv.ssrf.fetch.wrapped');
  * 用同一份 undici 的 fetch 之后，运行时内置 undici 怎么换代都影响不到这里。
  */
 export function installFetchSSRFProtection(): void {
+  // Workers 环境跳过连接层防护：undici 自定义 Agent 与 Workers 运行时不兼容
+  if (typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers') {
+    return;
+  }
   const g = globalThis as unknown as Record<symbol, boolean>;
   if (g[GLOBAL_FETCH_WRAPPED]) return;
   g[GLOBAL_FETCH_WRAPPED] = true;

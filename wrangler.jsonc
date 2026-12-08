@@ -1,0 +1,57 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "libretv-next",
+	"compatibility_date": "2026-12-03",
+	"compatibility_flags": [
+		"nodejs_compat",
+	"global_fetch_strictly_public"
+],
+	"observability": {
+"logs": {
+"enabled": true,
+"head_sampling_rate": 1,
+"invocation_logs": true,
+"persist": true
+},
+"traces": {
+"enabled": false,
+"head_sampling_rate": 1,
+"persist": true
+},
+"issue_detection": {
+"enabled": true
+}
+},
+"vars": {
+		"DEFAULT_SOURCES": "[{\"name\":\"量子\",\"url\":\"https://cj.lziapi.com/api.php/provide/vod/\"}]",
+		"DEFAULT_LIVE_SOURCES": "[{\"name\":\"中国电视直播\",\"url\":\"https://live.zbds.top/tv/iptv4.m3u\"},{\"name\":\"央视卫视\",\"url\":\"https://raw.githubusercontent.com/lilei6900s/iptv/main/iptv.m3u\"}]"
+	},
+	"durable_objects": {
+		"bindings": [
+			{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" },
+			{ "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" },
+			{ "name": "NEXT_CACHE_DO_PURGE", "class_name": "BucketCachePurge" }
+		]
+	},
+	"migrations": [
+		{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler", "DOShardedTagCache", "BucketCachePurge"] }
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference service binding, the service name must match the worker name
+			// see https://opennext.js.org/cloudflare/caching
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "libretv-next"
+		}
+	],
+	"images": {
+		// Enable image optimization
+		// see https://opennext.js.org/cloudflare/howtos/image
+		"binding": "IMAGES"
+	}
+}
