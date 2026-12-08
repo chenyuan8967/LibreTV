@@ -25,7 +25,7 @@
 },
 "vars": {
 		"DEFAULT_SOURCES": "[{\"name\":\"量子\",\"url\":\"https://cj.lziapi.com/api.php/provide/vod/\"}]",
-		"DEFAULT_LIVE_SOURCES": "[{\"name\":\"中国电视直播\",\"url\":\"https://live.zbds.top/tv/iptv4.m3u\"}]"
+		"DEFAULT_LIVE_SOURCES": "[{\"name\":\"中国电视直播\",\"url\":\"https://live.zbds.top/tv/iptv4.m3u\",{\"name\":\"央视卫视\",\"url\":\"https://raw.githubusercontent.com/lilei6900s/iptv/main/iptv.m3u\"}}]"
 	},
 	"durable_objects": {
 		"bindings": [
